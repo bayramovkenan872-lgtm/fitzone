@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  <title>Bədən Seçimi | FitZone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <div id="login-overlay">
+    <div class="login-box">
+      <h2>FitZone-a Giriş</h2>
+      <input type="text" id="firstName" placeholder="Adınız" required>
+      <input type="text" id="lastName" placeholder="Soyadınız" required>
+      <button onclick="loginUser()">Daxil Ol</button>
+    </div>
+  </div>
+
+ 
+  <header>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+        <h1>FitZone</h1>
+        <div id="user-info" class="hidden">
+            Salam, <span id="user-display"></span>! 💪
+        </div>
+    </div>
+    <p>İstədiyin bədən hissəsini seç və məşq videolarını izləməyə başla</p>
+  </header>
+
+ 
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="switchTab('workouts', this)">Məşqlər</div>
+    <div class="nav-tab" onclick="switchTab('calculator', this)">Kalori Kalkulyatoru</div>
+  </div>
+
+  <div id="workouts-section" class="section active">
+    <main>
+      <div class="body-parts-grid">
+        <div class="body-part-card" onclick="showVideos('qarin')">
+          <div class="part-image">
+            <img src="https://madscientistofmuscle.com" alt="Qarın məşqləri" />
+          </div>
+          <h3>Qarın</h3>
+        </div>
+
+        <div class="body-part-card" onclick="showVideos('sine')">
+          <div class="part-image">
+            <img src="https://shutterstock.com" alt="Sinə məşqləri" />
+          </div>
+          <h3>Sinə</h3>
+        </div>
+
+        <div class="body-part-card" onclick="showVideos('ayaq')">
+          <div class="part-image">
+            <img src="https://keeptheadventurealive.com" alt="Ayaq məşqləri" />
+          </div>
+          <h3>Ayaq</h3>
+        </div>
+
+        <div class="body-part-card" onclick="showVideos('qol')">
+          <div class="part-image">
+            <img src="https://shutterstock.com" alt="Qol məşqləri" />
+          </div>
+          <h3>Qol</h3>
+        </div>
+
+        <div class="body-part-card" onclick="showVideos('bel')">
+          <div class="part-image">
+            <img src="https://madscientistofmuscle.com" alt="Bel məşqləri" />
+          </div>
+          <h3>Bel</h3>
+        </div>
+
+        <div class="body-part-card" onclick="showVideos('ciyn')">
+          <div class="part-image">
+            <img src="https://madscientistofmuscle.com" alt="Çiyn məşqləri" />
+          </div>
+          <h3>Çiyn</h3>
+        </div>
+
+        <!-- ➕ YENİ ƏLAVƏ EDİLƏN SAHƏ (KÖHNƏ KODLARA TOXUNMADAN) -->
+        <div id="custom-exercises-area" style="display: contents;"></div>
+
+        <!-- YENİ ƏLAVƏ ET KART-KVADRATI -->
+        <div class="body-part-card" onclick="createNewExerciseViaPrompt()" style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:#1e1e1e; border:2px dashed #444; cursor:pointer; min-height:220px; box-sizing:border-box;">
+          <div style="font-size: 40px; color: #ffdd44; margin-bottom: 10px;">➕</div>
+          <h3 style="color: #ffdd44; margin: 0; font-size: 18px;">Yeni Əlavə Et</h3>
+        </div>
+      </div>
+
+      <section id="videoSection" class="hidden">
+        <button class="close-videos" onclick="closeVideos()">✕ Bağla</button>
+        <h2 id="selectedPart">Seçim edilməyib</h2>
+        
+        <!-- Həm videolarınız qaldı, həm də yeni yazılacaq hərəkət siyahısı bura yerləşdirildi -->
+        <div class="videos" id="videoContainer">
+          <iframe id="video1" width="360" height="215" frameborder="0" allowfullscreen></iframe>
+          <iframe id="video2" width="360" height="215" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div id="textExercisesContainer" style="display: none; margin-top: 15px;">
+          <h4 style="margin-bottom: 10px; color: #aaa; font-size: 18px;">Görüləcək Hərəkətlər:</h4>
+          <ul id="exercises-list" style="line-height: 2; font-size: 18px; padding-left: 20px; color: #fff; list-style-type: square;"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+ 
+  <div id="calculator-section" class="section">
+    <div class="calc-container">
+      <div class="calc-card">
+        <h2>Günlük Kalori və Makro Kalkulyatoru</h2>
+        
+        <div class="form-grid">
+         
+          <div class="form-group full-width">
+            <label>Cinsiniz</label>
+            <div class="gender-select">
+              <div class="gender-option selected" onclick="selectGender('male', this)" data-value="male">
+                <span class="icon">👨</span>
+                <div>Kişi</div>
+              </div>
+              <div class="gender-option" onclick="selectGender('female', this)" data-value="female">
+                <span class="icon">👩</span>
+                <div>Qadın</div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="form-group">
+            <label for="calc-age">Yaşınız</label>
+            <input type="number" id="calc-age" placeholder="25" min="10" max="100">
+          </div>
+
+         
+          <div class="form-group">
+            <label for="calc-height">Boyunuz (sm)</label>
+            <input type="number" id="calc-height" placeholder="175" min="100" max="250">
+          </div>
+
+          
+          <div class="form-group">
+            <label for="calc-weight">Çəkiniz (kq)</label>
+            <input type="number" id="calc-weight" placeholder="70" min="30" max="200" step="0.1">
+          </div>
+
+         
+          <div class="form-group full-width">
+            <label for="calc-activity">Fəaliyyət Səviyyəsi</label>
+            <select id="calc-activity">
+              <option value="1.2">Sakit (heç idman etmirəm)</option>
+              <option value="1.375" selected>Yüngül (həftədə 1-3 dəfə idman)</option>
+              <option value="1.55">Orta (həftədə 3-5 dəfə idman)</option>
+              <option value="1.725">Aktiv (həftədə 6-7 dəfə idman)</option>
+              <option value="1.9">Çox Aktiv (gündə 2 dəfə idman/fiziki iş)</option>
+            </select>
+          </div>
+
+         
+          <div class="form-group full-width">
+            <label>Məqsədiniz</label>
+            <div class="goal-cards">
+              <div class="goal-card" onclick="selectGoal('lose', this)" data-value="lose">
+                <span class="emoji">🔥</span>
+                <h4>Arıqlamaq</h4>
+                <p>500 kcal defisit</p>
+              </div>
+              <div class="goal-card selected" onclick="selectGoal('maintain', this)" data-value="maintain">
+                <span class="emoji">⚖️</span>
+                <h4>Formada Qalmaq</h4>
+                <p>TDEE saxlamaq</p>
+              </div>
+              <div class="goal-card" onclick="selectGoal('gain', this)" data-value="gain">
+                <span class="emoji">💪</span>
+                <h4>Kökləmək</h4>
+                <p>+300 kcal artıq</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculateNutrition()">Hesabla</button>
+
+        
+        <div id="resultsPanel" class="results-panel">
+          <div class="results-header">
+            <h3>Sizin Nəticələriniz</h3>
+            <div id="bmiBadge" class="bmi-badge bmi-normal">BMI: 22.5 - Normal</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="label">BMR (Bazal Metabolizm)</div>
+              <div class="value" id="res-bmr">1,650</div>
+              <div class="unit">kcal/gün</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">TDEE (Günlük Xərc)</div>
+              <div class="value" id="res-tdee">2,275</div>
+              <div class="unit">kcal/gün</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="label">Hədəf Kalori</div>
+              <div class="value" id="res-target">1,775</div>
+              <div class="unit">kcal/gün</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">BMI İndeksi</div>
+              <div class="value" id="res-bmi">22.9</div>
+              <div class="unit">kq/m²</div>
+            </div>
+          </div>
+
+          <div class="macro-section">
+            <h4>Gündəlik Makro Qidalar</h4>
+            
+            <div class="macro-item">
+              <div class="macro-header">
+                <div class="macro-name">🥩 Protein</div>
+                <div class="macro-amount"><span id="res-protein">140</span>g</div>
+              </div>
+              <div class="macro-bar-bg">
+                <div class="macro-bar protein-bar" id="bar-protein" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

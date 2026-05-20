@@ -1,0 +1,499 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f1419;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* Login Overlay */
+#login-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+.login-box {
+  background: white; padding: 30px; border-radius: 15px;
+  text-align: center; width: 300px; box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.login-box h2 {
+  color: #333; margin-bottom: 20px;
+}
+.login-box input {
+  width: 90%; padding: 10px; margin: 10px 0;
+  border: 1px solid #ccc; border-radius: 5px;
+}
+.login-box button {
+  width: 100%; padding: 10px; background: #ff4500;
+  color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;
+}
+#user-display { font-weight: bold; color: #ff4500; }
+.hidden { display: none !important; }
+
+/* Header */
+header {
+  text-align: center;
+  padding: 40px 20px;
+}
+header h1 {
+  color: #00d4aa;
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+header p {
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+/* Tab Naviqasiya */
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 500px;
+  padding: 0 20px;
+}
+.nav-tab {
+  flex: 1;
+  padding: 12px 20px;
+  background: #1a2332;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: #8899a6;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s;
+}
+.nav-tab:hover {
+  border-color: #00d4aa;
+  color: #fff;
+}
+.nav-tab.active {
+  background: #00d4aa;
+  color: #0f1419;
+  border-color: #00d4aa;
+}
+
+/* Bölmələr */
+.section { display: none; }
+.section.active { display: block; }
+
+/* Grid layout for body parts */
+.body-parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Each body part card */
+.body-part-card {
+  background: #1a2332;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+.body-part-card:hover {
+  transform: translateY(-10px);
+  border-color: #00d4aa;
+  box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+}
+
+/* Image container */
+.part-image {
+  width: 100%;
+  height: 150px;
+  background: #252f3e;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+.part-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body-part-card h3 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Video section */
+#videoSection {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+#videoSection.hidden {
+  display: none;
+}
+#videoSection.visible {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#selectedPart {
+  color: #00d4aa;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+.videos {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.videos iframe {
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+.close-videos {
+  margin-bottom: 15px;
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid #ff4757;
+  color: #ff4757;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.close-videos:hover {
+  background: #ff4757;
+  color: white;
+}
+
+/* ========== KALKULYATOR STILLƏRİ ========== */
+.calc-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.calc-card {
+  background: #1a2332;
+  border-radius: 20px;
+  padding: 35px;
+  border: 1px solid #252f3e;
+}
+.calc-card h2 {
+  color: #00d4aa;
+  font-size: 1.6rem;
+  margin-bottom: 25px;
+  text-align: center;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+.form-group label {
+  color: #8899a6;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.form-group input,
+.form-group select {
+  padding: 12px 14px;
+  background: #0f1419;
+  border: 1px solid #334455;
+  border-radius: 10px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #00d4aa;
+}
+
+/* Cins seçimi */
+.gender-select {
+  display: flex;
+  gap: 12px;
+}
+.gender-option {
+  flex: 1;
+  padding: 14px;
+  background: #0f1419;
+  border: 2px solid #334455;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.gender-option:hover {
+  border-color: #00d4aa;
+}
+.gender-option.selected {
+  border-color: #00d4aa;
+  background: rgba(0,212,170,0.1);
+  color: #00d4aa;
+}
+.gender-option .icon {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Məqsəd kartları */
+.goal-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.goal-card {
+  padding: 18px;
+  background: #0f1419;
+  border: 2px solid #334455;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.goal-card:hover {
+  border-color: #00d4aa;
+  transform: translateY(-3px);
+}
+.goal-card.selected {
+  border-color: #00d4aa;
+  background: rgba(0,212,170,0.1);
+}
+.goal-card .emoji {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+  display: block;
+}
+.goal-card h4 {
+  color: #fff;
+  font-size: 0.95rem;
+  margin-bottom: 3px;
+}
+.goal-card p {
+  color: #667788;
+  font-size: 0.75rem;
+}
+
+.calc-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background: #00d4aa;
+  color: #0f1419;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.calc-btn:hover {
+  background: #00b894;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,212,170,0.3);
+}
+
+/* Nəticələr */
+.results-panel {
+  margin-top: 35px;
+  display: none;
+}
+.results-panel.visible {
+  display: block;
+  animation: fadeIn 0.6s ease;
+}
+.results-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.results-header h3 {
+  color: #00d4aa;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+.bmi-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+.bmi-normal { background: rgba(0,212,170,0.2); color: #00d4aa; }
+.bmi-under { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+.bmi-over { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+.bmi-obese { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.stat-box {
+  background: #252f3e;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-box .label {
+  color: #8899a6;
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.stat-box .value {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+.stat-box .unit {
+  color: #667788;
+  font-size: 0.8rem;
+}
+.stat-box.highlight {
+  background: rgba(0,212,170,0.15);
+  border: 1px solid rgba(0,212,170,0.3);
+}
+.stat-box.highlight .value {
+  color: #00d4aa;
+}
+
+/* Makro barlar */
+.macro-section {
+  margin-top: 25px;
+}
+.macro-section h4 {
+  color: #fff;
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+.macro-item {
+  margin-bottom: 18px;
+  background: #252f3e;
+  border-radius: 14px;
+  padding: 16px;
+}
+.macro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.macro-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.macro-amount {
+  color: #00d4aa;
+  font-weight: bold;
+}
+.macro-bar-bg {
+  height: 10px;
+  background: #0f1419;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.macro-bar {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 1s ease;
+}
+.protein-bar { background: #e74c3c; }
+.fat-bar { background: #f39c12; }
+.carbs-bar { background: #3498db; }
+.macro-details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: #667788;
+  font-size: 0.8rem;
+}
+
+.meal-plan-hint {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(0,212,170,0.08);
+  border: 1px solid rgba(0,212,170,0.2);
+  border-radius: 14px;
+  text-align: center;
+}
+.meal-plan-hint h4 {
+  color: #00d4aa;
+  margin-bottom: 8px;
+}
+.meal-plan-hint p {
+  color: #8899a6;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8899a6;
+  margin-top: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .body-parts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 10px;
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+  .videos iframe {
+    width: 100%;
+    max-width: 360px;
+  }
+  .form-grid,
+  .goal-cards,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-tabs {
+    flex-direction: column;
+  }
+  .calc-card {
+    padding: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .body-parts-grid {
+    grid-template-columns: 1fr;
+  }
+}
